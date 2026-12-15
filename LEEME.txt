@@ -1,0 +1,19 @@
+CATÁLOGO RINCÓN 3D & LÁSER - cómo subirlo a GitHub
+====================================================
+
+1. En GitHub, entra en tu repositorio (el mismo de clientes/estanco o uno nuevo).
+2. Crea una carpeta llamada: catalogo
+3. Sube dentro de esa carpeta:
+   - index.html
+   - la carpeta assets (con todas las fotos)
+   OJO: index.html y assets tienen que ir juntos, en la misma carpeta.
+4. Espera un minuto y el catálogo estará en:
+   https://etiamm-ctrl.github.io/TU-REPO/catalogo/
+   (si lo subes a la raíz del repo, será https://etiamm-ctrl.github.io/TU-REPO/)
+
+Para cambiar un precio o un nombre: abre index.html en GitHub,
+pulsa el lápiz, busca el producto y cambia el texto. Guarda (Commit).
+Para añadir un producto: copia una tarjeta <article class="card">...</article>,
+pega la copia, cambia foto, nombre y precio, y sube la foto nueva a assets.
+
+Los botones Encargar abren WhatsApp al 671 53 42 65 con el producto escrito.
