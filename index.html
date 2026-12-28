@@ -6,52 +6,72 @@
 <title>Catálogo Rincón 3D &amp; Láser</title>
 <meta name="description" content="Productos personalizados en impresión 3D y láser: bolas con nombre, belenes, llaveros y regalos para todo el año. Encargos por WhatsApp.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#faf6f0;color:#3a2e28}
-header{text-align:center;padding:2.2rem 1rem 1.2rem;background:linear-gradient(160deg,#fff7ea,#fdeeda)}
-header h1{margin:.2rem 0;font-size:clamp(1.8rem,6vw,2.8rem)}header p{color:#7a6558;margin:.3rem 0 1rem}
-.cta{display:inline-block;background:#25d366;color:#fff;font-weight:700;padding:.8rem 1.4rem;border-radius:999px;text-decoration:none}
-nav{position:sticky;top:0;background:#fffdf9;border-bottom:1px solid #eadfce;padding:.6rem;display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;z-index:5}
-nav a{color:#8a5a33;text-decoration:none;font-weight:600;padding:.35rem .8rem;border-radius:999px;background:#f6ecdd}
-main{max-width:1100px;margin:0 auto;padding:1rem}
-section{margin:2rem 0}h2{font-size:1.6rem;margin:.4rem 0}h2+p{color:#7a6558}
-h3.sub{font-size:1.2rem;margin:1.4rem 0 .6rem;color:#8a5a33}
-details.sub{background:#fff;border:1px solid #eadfce;border-radius:16px;padding:.9rem 1rem;margin:.8rem 0}
-details.sub summary{font-size:1.15rem;font-weight:700;color:#8a5a33;cursor:pointer;list-style:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#fff8f1;color:#33261f}
+header{text-align:center;padding:2.6rem 1rem 2rem;color:#fff;background:linear-gradient(135deg,#ff5f8f 0%,#ff8a5c 48%,#ffc53d 100%);border-radius:0 0 34px 34px;box-shadow:0 10px 30px rgba(255,95,143,.35)}
+header .logo{font-size:3rem;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.2))}
+header h1{margin:.4rem 0;font-size:clamp(2rem,7vw,3.4rem);line-height:1.05;text-shadow:0 3px 12px rgba(120,40,0,.25)}
+header p{color:#fff;font-size:1.08rem;font-weight:600;margin:.5rem auto 1.2rem;max-width:640px;text-shadow:0 1px 6px rgba(120,40,0,.3)}
+.badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:0 auto 1.2rem}
+.badges span{background:rgba(255,255,255,.92);color:#c2432b;font-weight:800;font-size:.88rem;padding:.42rem .85rem;border-radius:999px;box-shadow:0 3px 10px rgba(120,40,0,.18)}
+.cta{display:inline-block;background:#16b364;color:#fff;font-weight:800;font-size:1.05rem;padding:.95rem 1.7rem;border-radius:999px;text-decoration:none;box-shadow:0 8px 22px rgba(0,90,40,.35);border:3px solid #fff}
+nav{position:sticky;top:0;background:rgba(255,253,249,.96);backdrop-filter:blur(8px);border-bottom:2px solid #ffe1cf;padding:.65rem;display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap;z-index:5}
+nav a{color:#fff;text-decoration:none;font-weight:800;padding:.5rem 1rem;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.14)}
+nav a:nth-child(1){background:#7c5cff}nav a:nth-child(2){background:#00a6a6}nav a:nth-child(3){background:#ff4f86}nav a:nth-child(4){background:#2478d8}nav a:nth-child(5){background:#159947}
+main{max-width:1120px;margin:0 auto;padding:1rem}
+section{margin:2.2rem 0;scroll-margin-top:76px}
+section>h2{font-size:1.85rem;margin:.4rem 0;color:#33261f}
+section>h2+p{color:#7a6558;font-size:1.02rem;margin:.2rem 0 1rem}
+#enamorados>h2{color:#e23a72}#dia-del-padre>h2{color:#1d6fc4}#navidad>h2{color:#128a43}#laser>h2{color:#008f8f}#3d>h2{color:#6847e8}
+details.sub{background:#fff;border:2px solid #cdeeda;border-radius:20px;padding:1rem;margin:.8rem 0;box-shadow:0 4px 16px rgba(20,120,60,.08)}
+details.sub summary{font-size:1.18rem;font-weight:800;color:#128a43;cursor:pointer;list-style:none}
 details.sub summary::-webkit-details-marker{display:none}
 details.sub summary::after{content:' ▸';float:right}
 details.sub[open] summary::after{content:' ▾'}
-details.sub .grid{margin-top:.9rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
-.card{background:#fff;border-radius:16px;padding:.8rem;box-shadow:0 2px 10px rgba(90,60,30,.08);display:flex;flex-direction:column;gap:.35rem}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#f3ead9}
-.card h3{margin:.2rem 0 0;font-size:1.05rem}.card p{margin:0;color:#7a6558;font-size:.92rem}
-.tag{align-self:flex-start;background:#f6ecdd;color:#8a5a33;font-size:.75rem;font-weight:700;padding:.15rem .55rem;border-radius:999px}
-.row{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:.5rem}
-.price{font-size:1.25rem;font-weight:800}
-.buy{background:#25d366;color:#fff;font-weight:700;text-decoration:none;padding:.55rem 1rem;border-radius:999px}
-.soon{background:#fff;border:2px dashed #e3d2b8;border-radius:16px;padding:1.4rem;text-align:center}
-footer{text-align:center;padding:2rem 1rem;color:#7a6558}footer a{color:#8a5a33}
+details.sub .grid{margin-top:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:1.1rem}
+.card{position:relative;background:#fff;border-radius:22px;padding:.75rem;box-shadow:0 6px 22px rgba(90,60,30,.13);display:flex;flex-direction:column;gap:.38rem;border:2px solid #fff1e4;transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(90,60,30,.18)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:#f3ead9}
+.card h3{margin:.25rem 0 0;font-size:1.08rem;line-height:1.22}.card p{margin:0;color:#7a6558;font-size:.93rem;line-height:1.35}
+.tag{position:absolute;top:1.05rem;left:1.05rem;background:#ffcf3f;color:#5b3a00;font-size:.78rem;font-weight:900;padding:.28rem .65rem;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.row{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:.55rem;gap:.5rem}
+.price{font-size:1.35rem;font-weight:900;color:#e23a72}
+.buy{background:#16b364;color:#fff;font-weight:800;text-decoration:none;padding:.62rem 1.05rem;border-radius:999px;box-shadow:0 5px 14px rgba(0,120,55,.28)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin:1.6rem 0 .4rem}
+.step{background:#fff;border-radius:22px;padding:1.15rem;text-align:center;box-shadow:0 6px 22px rgba(90,60,30,.11);border:2px solid #ffe7d6}
+.step b{display:block;font-size:1.12rem;margin:.45rem 0 .3rem}.step span{font-size:2rem}.step p{margin:0;color:#7a6558}
+footer{text-align:center;padding:2.2rem 1rem 6rem;color:#7a6558}footer a{color:#c2432b;font-weight:700}
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:20;background:#16b364;color:#fff;font-weight:900;text-decoration:none;padding:.9rem 1.25rem;border-radius:999px;box-shadow:0 10px 26px rgba(0,90,40,.38);border:3px solid #fff}
 @media (max-width:640px){
-header{padding:1.4rem .8rem 1rem}header h1{font-size:1.65rem;line-height:1.15}header p{font-size:.95rem}
-nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;-webkit-overflow-scrolling:touch}nav a{white-space:nowrap;font-size:.92rem}
-main{padding:.7rem}section{margin:1.4rem 0}h2{font-size:1.35rem}
-.grid{grid-template-columns:1fr 1fr;gap:.65rem}
-.card{padding:.55rem;border-radius:14px}.card img{aspect-ratio:1/1}.card h3{font-size:.95rem;line-height:1.2}.card p{font-size:.82rem}
-.row{flex-direction:column;align-items:stretch;gap:.45rem}.price{font-size:1.1rem;text-align:center}.buy{text-align:center;padding:.6rem .5rem}
+header{padding:2rem .85rem 1.6rem;border-radius:0 0 28px 28px}header h1{font-size:2.05rem}header p{font-size:1rem}
+nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;-webkit-overflow-scrolling:touch}nav a{white-space:nowrap;font-size:.94rem}
+main{padding:.75rem}section{margin:1.7rem 0}section>h2{font-size:1.5rem}
+.grid{grid-template-columns:1fr 1fr;gap:.7rem}
+.card{padding:.55rem;border-radius:18px}.card img{aspect-ratio:1/1;border-radius:13px}.card h3{font-size:.96rem}.card p{font-size:.83rem}
+.tag{top:.85rem;left:.85rem;font-size:.7rem}
+.row{flex-direction:column;align-items:stretch;gap:.45rem}.price{font-size:1.18rem;text-align:center}.buy{text-align:center;padding:.68rem .5rem}
+.wa-float{right:12px;bottom:12px;padding:.82rem 1.05rem}
 }
 </style>
 </head>
 <body>
 <header>
-<div style="font-size:2rem">🎁</div>
+<div class="logo">🎁</div>
 <h1>Catálogo Rincón 3D &amp; Láser</h1>
-<p>Regalos personalizados en impresión 3D y láser, para todo el año.<br>Elige tu producto y encárgalo por WhatsApp en un toque.</p>
+<p>Regalos con nombre en 3D, láser y fotos.<br>Elige el tuyo y encárgalo por WhatsApp en un toque.</p>
+<div class="badges"><span>✨ Personalizado</span><span>🎁 Para regalar</span><span>📍 L'Alcúdia de Crespins</span></div>
 <a class="cta" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%20un%20producto%20personalizado" target="_blank" rel="noopener">Encargar por WhatsApp</a>
 </header>
 <nav>
 <a href="#3d">🖨️ 3D</a><a href="#laser">✨ Láser</a><a href="#enamorados">💘 Enamorados</a><a href="#dia-del-padre">👨 Día del Padre</a><a href="#navidad">🎄 Navidad</a>
 </nav>
 <main>
+<div class="steps">
+<div class="step"><span>👀</span><b>1. Elige tu regalo</b><p>Mira las fotos y los precios.</p></div>
+<div class="step"><span>💬</span><b>2. Escríbenos</b><p>Por WhatsApp, con el nombre y los colores.</p></div>
+<div class="step"><span>🎁</span><b>3. Lo hacemos para ti</b><p>Te avisamos cuando esté listo.</p></div>
+</div>
 <section id="3d">
 <h2>🖨️ Impresión 3D</h2><p>Piezas personalizadas impresas en 3D. ¿Tienes una idea? La hacemos por encargo.</p>
 <div class="grid"><article class="card">
@@ -379,5 +399,6 @@ main{padding:.7rem}section{margin:1.4rem 0}h2{font-size:1.35rem}
 <footer>
 <p><strong>Rincón 3D &amp; Láser</strong> · Encargos por <a href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%20un%20producto%20personalizado" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.instagram.com/rincon3dylaser/" target="_blank" rel="noopener">Instagram @rincon3dylaser</a> · <a href="https://www.tiktok.com/@rincon3dylaser" target="_blank" rel="noopener">TikTok</a></p>
 </footer>
+<a class="wa-float" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%20un%20producto%20personalizado" target="_blank" rel="noopener">💬 WhatsApp</a>
 </body>
 </html>
