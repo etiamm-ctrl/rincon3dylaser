@@ -60,10 +60,39 @@ main{padding:.75rem}section{margin:1.7rem 0}section>h2{font-size:1.5rem}
 .row{flex-direction:row;align-items:center}.price{font-size:1.25rem}.buy{text-align:center;padding:.68rem 1.1rem}
 .wa-float,.ig-float{right:12px;width:54px;height:54px}.wa-float{bottom:12px}.ig-float{bottom:76px}
 }
-@media (prefers-color-scheme: dark){body,header,nav,.card,.step,details{background:#ffffff !important;color:#33261f !important}header h1{color:#241b4d !important}header p{color:#5b2a9d !important}.price,.card h3,.step h3{color:#241b4d !important}}
+@media (prefers-color-scheme: dark){body,nav,.card,.step,details{background:#ffffff !important;color:#33261f !important}.price,.card h3,.step h3{color:#241b4d !important}}
+/* Presentación de entrada */
+#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem;color:#fff;background:linear-gradient(150deg,#3b1470 0%,#7b2d9e 45%,#e23a72 100%);transition:opacity .6s ease;overflow:hidden}
+#intro.hide{opacity:0;pointer-events:none}
+#intro .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;animation:float 3.2s ease-in-out infinite alternate}
+#intro .b1{width:340px;height:340px;background:#ff8fb5;top:-120px;left:-110px}
+#intro .b2{width:300px;height:300px;background:#5cc8ff;bottom:-110px;right:-90px;animation-delay:.7s}
+#intro .b3{width:150px;height:150px;background:#ffd166;bottom:12%;left:-60px;animation-delay:1.2s}
+@keyframes float{from{transform:translateY(0) scale(1)}to{transform:translateY(34px) scale(1.08)}}
+#intro .gift{font-size:5.2rem;line-height:1;animation:pop 1s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35))}
+@keyframes pop{0%{transform:scale(0) rotate(-24deg)}70%{transform:scale(1.18) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
+#intro h1{margin:.7rem 0 .3rem;font-size:clamp(2.3rem,9vw,4rem);line-height:1.05;animation:rise .8s .35s ease both}
+#intro p{margin:0;font-size:clamp(1.05rem,4.5vw,1.35rem);font-weight:700;opacity:.95;animation:rise .8s .65s ease both}
+#intro .spark{position:absolute;font-size:1.6rem;animation:twinkle 1.4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.25;transform:scale(.8)}to{opacity:1;transform:scale(1.25)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+header{background:linear-gradient(150deg,#3b1470 0%,#7b2d9e 55%,#c92a63 100%) !important;color:#fff !important;border-bottom:none}
+header h1{color:#fff !important}header p{color:#ffe3ef !important}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true">
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<span class="spark" style="top:16%;left:14%">✨</span><span class="spark" style="top:24%;right:16%;animation-delay:.5s">⭐</span><span class="spark" style="bottom:20%;right:22%;animation-delay:.9s">✨</span>
+<div class="gift">🎁</div>
+<h1>Rincón 3D &amp; Láser</h1>
+<p>Regalos con nombre, hechos para ti</p>
+</div>
+<script>
+(function(){var i=document.getElementById('intro');try{if(sessionStorage.getItem('rinconIntro')){i.remove();return;}sessionStorage.setItem('rinconIntro','1');}catch(e){}
+function bye(){i.classList.add('hide');setTimeout(function(){i.remove();},650);}
+i.addEventListener('click',bye);setTimeout(bye,2600);})();
+</script>
 <header>
 <div class="logo">🎁</div>
 <h1>Catálogo Rincón 3D &amp; Láser</h1>
