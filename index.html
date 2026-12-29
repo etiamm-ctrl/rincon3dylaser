@@ -52,9 +52,9 @@ details.sub .grid{margin-top:1rem}
 .price{font-size:1.35rem;font-weight:900;color:#241b4d}
 .price-badge{position:absolute;top:1.05rem;right:1.05rem;background:#ffffff;color:#241b4d;font-weight:900;font-size:1.02rem;padding:.38rem .7rem;border-radius:12px;border:2px solid #5b2a9d;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .buy{background:#241b4d;color:#fff;font-weight:800;text-decoration:none;padding:.62rem 1.05rem;border-radius:999px;box-shadow:0 5px 14px rgba(36,27,77,.35)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin:1.6rem 0 .4rem}
-.step{background:#faf7ff;border-radius:22px;padding:1.15rem;text-align:center;box-shadow:0 6px 22px rgba(90,60,30,.11);border:2px solid #eee6f7}
-.step b{display:block;font-size:1.12rem;margin:.45rem 0 .3rem}.step span{font-size:2rem}.step p{margin:0;color:#7a6558}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:1.2rem 0 .4rem}
+.step{background:#faf7ff;border-radius:18px;padding:.8rem .5rem;text-align:center;box-shadow:0 6px 22px rgba(90,60,30,.11);border:2px solid #eee6f7}
+.step b{display:block;font-size:.98rem;margin:.35rem 0 .25rem}.step span{font-size:1.6rem}.step p{margin:0;color:#7a6558;font-size:.88rem}
 footer{text-align:center;padding:2.2rem 1rem 6rem;color:#7a6558}footer a{color:#c2432b;font-weight:700}
 .wa-float,.ig-float{position:fixed;right:16px;z-index:20;width:58px;height:58px;display:flex;align-items:center;justify-content:center;font-size:1.55rem;text-decoration:none;border-radius:50%;border:3px solid #fff;box-shadow:0 10px 26px rgba(0,0,0,.32)}
 .wa-float{bottom:16px;background:#16b364}
@@ -137,6 +137,11 @@ i.addEventListener('click',bye);setTimeout(bye,2600);})();
 <button onclick="setPrice(this,'10-999')">Más de 10 €</button>
 </div>
 </div>
+<div class="steps">
+<div class="step"><span>👀</span><b>1. Elige tu regalo</b><p>Mira las fotos y los precios.</p></div>
+<div class="step"><span>💬</span><b>2. Escríbenos</b><p>Por WhatsApp, con el nombre y los colores.</p></div>
+<div class="step"><span>🎁</span><b>3. Lo hacemos para ti</b><p>Cada pieza se hace al encargarla, pide con unos días de antelación.</p></div>
+</div>
 <section id="reyes">
 <h2>👑 Para Reyes</h2><p>Lo que más se regala estos días. Encarga con tiempo para que llegue a Reyes.</p>
 <div class="grid"><article class="card" data-name="varita mágica enredadera" data-price="8">
@@ -182,11 +187,6 @@ i.addEventListener('click',bye);setTimeout(bye,2600);})();
 <div class="row"><span class="price">23 €</span><button class="add" type="button" onclick="addCart('Set decorativo personalizado con nombre','23 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Set%20decorativo%20personalizado%20con%20nombre%20%2823%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article></div>
 </section>
-<div class="steps">
-<div class="step"><span>👀</span><b>1. Elige tu regalo</b><p>Mira las fotos y los precios.</p></div>
-<div class="step"><span>💬</span><b>2. Escríbenos</b><p>Por WhatsApp, con el nombre y los colores.</p></div>
-<div class="step"><span>🎁</span><b>3. Lo hacemos para ti</b><p>Cada pieza se hace al encargarla, pide con unos días de antelación.</p></div>
-</div>
 <section id="3d">
 <h2>🖨️ Impresión 3D</h2><p>Piezas personalizadas impresas en 3D. ¿Tienes una idea? La hacemos por encargo.</p>
 <div class="grid"><article class="card" data-name="varita mágica enredadera" data-price="8">
