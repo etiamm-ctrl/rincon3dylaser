@@ -6,7 +6,13 @@
 <meta name="supported-color-schemes" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catálogo Rincón 3D &amp; Láser</title>
-<meta name="description" content="Productos personalizados en impresión 3D y láser: bolas con nombre, belenes, llaveros y regalos para todo el año. Encargos por WhatsApp.">
+<meta name="description" content="Regalos personalizados en impresión 3D, láser y fotos en L'Alcúdia de Crespins: llaveros con nombre, varitas mágicas, litofanías, comuniones, enamorados y Navidad. Encargos por WhatsApp.">
+<meta name="keywords" content="regalos personalizados, impresión 3D, láser, llaveros con nombre, comuniones, L'Alcúdia de Crespins, La Costera, Valencia">
+<meta property="og:title" content="Rincón 3D &amp; Láser · Regalos con nombre">
+<meta property="og:description" content="Catálogo con precios de regalos personalizados en 3D, láser y fotos. Encarga por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tinyurl.com/rincon3dylaser">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Rincón 3D & Láser","description":"Regalos personalizados en impresión 3D, láser y fotos","address":{"@type":"PostalAddress","addressLocality":"L'Alcúdia de Crespins","addressRegion":"Valencia","addressCountry":"ES"},"telephone":"+34671534265","sameAs":["https://www.instagram.com/rincon3dylaser/","https://www.tiktok.com/@rincon3dylaser"]}</script>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#ffffff;color:#33261f}
@@ -78,6 +84,21 @@ main{padding:.75rem}section{margin:1.7rem 0}section>h2{font-size:1.5rem}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
 header{background:linear-gradient(150deg,#3b1470 0%,#7b2d9e 55%,#c92a63 100%) !important;color:#fff !important;border-bottom:none}
 header h1{color:#fff !important}header p{color:#ffe3ef !important}
+/* Buscador, filtros y carrito */
+.tools{background:#faf7ff;border:2px solid #eee6f7;border-radius:22px;padding:1rem;margin:1.4rem 0 .4rem}
+.tools input{width:100%;font-size:1.05rem;padding:.85rem 1rem;border-radius:999px;border:2px solid #d9c8f5;outline:none}
+.filters{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.7rem}
+.filters button{border:2px solid #7c5cff;background:#fff;color:#5b2a9d;font-weight:800;padding:.45rem .9rem;border-radius:999px;cursor:pointer}
+.filters button.on{background:#7c5cff;color:#fff}
+.add{border:2px solid #241b4d;background:#fff;color:#241b4d;font-weight:800;padding:.55rem .8rem;border-radius:999px;cursor:pointer}
+#cartBtn{position:fixed;left:16px;bottom:16px;z-index:21;background:#e23a72;color:#fff;border:3px solid #fff;border-radius:999px;font-weight:900;font-size:1rem;padding:.8rem 1.1rem;box-shadow:0 10px 26px rgba(0,0,0,.3);cursor:pointer;display:none}
+#cartBox{position:fixed;inset:auto 12px 84px 12px;z-index:22;background:#fff;border:2px solid #eee6f7;border-radius:22px;padding:1.1rem;box-shadow:0 18px 44px rgba(0,0,0,.28);display:none;max-width:520px;margin:0 auto}
+#cartBox h3{margin:.1rem 0 .6rem}#cartBox li{margin:.35rem 0}
+#cartBox .send{display:block;text-align:center;background:#16b364;color:#fff;font-weight:900;text-decoration:none;padding:.9rem;border-radius:999px;margin-top:.8rem}
+.review{background:#fffaf0;border:2px solid #ffe3a3;border-radius:22px;padding:1.2rem;text-align:center}
+.faq details{background:#faf7ff;border:2px solid #eee6f7;border-radius:18px;padding:1rem;margin:.6rem 0}
+.faq summary{font-weight:800;cursor:pointer}
+#reyes>h2{color:#c92a63}#comuniones>h2{color:#b07d10}
 </style>
 </head>
 <body>
@@ -101,352 +122,478 @@ i.addEventListener('click',bye);setTimeout(bye,2600);})();
 <div class="hero-btns"><a class="cta" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%20un%20producto%20personalizado" target="_blank" rel="noopener">💬 WhatsApp</a><a class="cta ig" href="https://www.instagram.com/rincon3dylaser/" target="_blank" rel="noopener">📸 Instagram</a></div>
 </header>
 <nav>
-<a href="#3d">🖨️ 3D</a><a href="#laser">✨ Láser</a><a href="#enamorados">💘 Enamorados</a><a href="#dia-del-padre">👨 Día del Padre</a><a href="#navidad">🎄 Navidad</a>
+<a href="#reyes">👑 Reyes</a><a href="#3d">🖨️ 3D</a><a href="#laser">✨ Láser</a><a href="#comuniones">🕊️ Comuniones</a><a href="#enamorados">💘 Enamorados</a><a href="#dia-del-padre">👨 Día del Padre</a><a href="#navidad">🎄 Navidad</a><a href="#opiniones">⭐ Opiniones</a>
 </nav>
 <main>
+<div class="tools">
+<input id="q" type="search" placeholder="🔍 Busca tu regalo: llavero, varita, marco…" oninput="filterCards()">
+<div class="filters">
+<button class="on" onclick="setPrice(this,'all')">Todos</button>
+<button onclick="setPrice(this,'0-5')">Hasta 5 €</button>
+<button onclick="setPrice(this,'5-10')">5 a 10 €</button>
+<button onclick="setPrice(this,'10-999')">Más de 10 €</button>
+</div>
+</div>
+<section id="reyes">
+<h2>👑 Para Reyes</h2><p>Lo que más se regala estos días. Encarga con tiempo para que llegue a Reyes.</p>
+<div class="grid"><article class="card" data-name="varita mágica enredadera" data-price="8">
+<img src="assets/varita-magica-enredadera.jpg" alt="Varita mágica enredadera" loading="lazy" style="object-fit:contain;background:#f7f3ee">
+<span class="tag">Reyes</span><span class="price-badge">8 €</span>
+<h3>Varita mágica enredadera</h3>
+<p>Varita estilo Hermione impresa en 3D en marrón. Las dos varitas por 15 €.</p>
+<div class="row"><span class="price">8 €</span><button class="add" type="button" onclick="addCart('Varita mágica enredadera','8 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Varita%20m%C3%A1gica%20enredadera%20%288%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+</article>
+<article class="card" data-name="varita de saúco blanca" data-price="8">
+<img src="assets/varita-de-sauco-blanca.jpg" alt="Varita de saúco blanca" loading="lazy" style="object-fit:contain;background:#f7f3ee">
+<span class="tag">Reyes</span><span class="price-badge">8 €</span>
+<h3>Varita de saúco blanca</h3>
+<p>Varita de Saúco estilo Dumbledore impresa en 3D, en blanco. Las dos varitas por 15 €.</p>
+<div class="row"><span class="price">8 €</span><button class="add" type="button" onclick="addCart('Varita de saúco blanca','8 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Varita%20de%20sa%C3%BAco%20blanca%20%288%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+</article>
+<article class="card" data-name="llavero desdentado articulado" data-price="6">
+<img src="assets/llavero-desdentado-articulado.jpg" alt="Llavero Desdentado articulado" loading="lazy">
+<span class="tag">Reyes</span><span class="price-badge">6 €</span>
+<h3>Llavero Desdentado articulado</h3>
+<p>Dragón articulado impreso en 3D.</p>
+<div class="row"><span class="price">6 €</span><button class="add" type="button" onclick="addCart('Llavero Desdentado articulado','6 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20Desdentado%20articulado%20%286%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+</article>
+<article class="card" data-name="pulpito fidget en espiral" data-price="">
+<img src="assets/pulpito-fidget-en-espiral.jpg" alt="Pulpito fidget en espiral" loading="lazy">
+<span class="tag">Reyes</span><span class="price-badge">Consultar precio</span>
+<h3>Pulpito fidget en espiral</h3>
+<p>Pulpito articulado en 3D que baja girando por la espiral. Elige tu color favorito.</p>
+<div class="row"><span class="price">Consultar precio</span><button class="add" type="button" onclick="addCart('Pulpito fidget en espiral','Consultar precio')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Pulpito%20fidget%20en%20espiral%20%28Consultar%20precio%29" target="_blank" rel="noopener">Encargar</a></div>
+</article>
+<article class="card" data-name="marco de fotos de corcho personalizable" data-price="15">
+<img src="assets/marco-de-fotos-de-corcho-personalizable.jpg" alt="Marco de fotos de corcho personalizable" loading="lazy">
+<span class="tag">Reyes</span><span class="price-badge">15 €</span>
+<h3>Marco de fotos de corcho personalizable</h3>
+<p>Con tu foto y texto personalizado.</p>
+<div class="row"><span class="price">15 €</span><button class="add" type="button" onclick="addCart('Marco de fotos de corcho personalizable','15 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Marco%20de%20fotos%20de%20corcho%20personalizable%20%2815%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+</article>
+<article class="card" data-name="set decorativo personalizado con nombre" data-price="">
+<img src="assets/set-decorativo-personalizado-con-nombre.jpg" alt="Set decorativo personalizado con nombre" loading="lazy">
+<span class="tag">Reyes</span><span class="price-badge">Consultar precio</span>
+<h3>Set decorativo personalizado con nombre</h3>
+<p>Bandeja decorativa con jarrón, portavelas, arco y el nombre que quieras.</p>
+<div class="row"><span class="price">Consultar precio</span><button class="add" type="button" onclick="addCart('Set decorativo personalizado con nombre','Consultar precio')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Set%20decorativo%20personalizado%20con%20nombre%20%28Consultar%20precio%29" target="_blank" rel="noopener">Encargar</a></div>
+</article></div>
+</section>
 <div class="steps">
 <div class="step"><span>👀</span><b>1. Elige tu regalo</b><p>Mira las fotos y los precios.</p></div>
 <div class="step"><span>💬</span><b>2. Escríbenos</b><p>Por WhatsApp, con el nombre y los colores.</p></div>
-<div class="step"><span>🎁</span><b>3. Lo hacemos para ti</b><p>Te avisamos cuando esté listo.</p></div>
+<div class="step"><span>🎁</span><b>3. Lo hacemos para ti</b><p>Cada pieza se hace al encargarla, pide con unos días de antelación.</p></div>
 </div>
 <section id="3d">
 <h2>🖨️ Impresión 3D</h2><p>Piezas personalizadas impresas en 3D. ¿Tienes una idea? La hacemos por encargo.</p>
-<div class="grid"><article class="card">
+<div class="grid"><article class="card" data-name="varita mágica enredadera" data-price="8">
 <img src="assets/varita-magica-enredadera.jpg" alt="Varita mágica enredadera" loading="lazy" style="object-fit:contain;background:#f7f3ee">
 <span class="tag">Nuevo</span><span class="price-badge">8 €</span>
 <h3>Varita mágica enredadera</h3>
 <p>Varita estilo Hermione impresa en 3D en marrón. Las dos varitas por 15 €.</p>
-<div class="row"><span class="price">8 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Varita%20m%C3%A1gica%20enredadera%20%288%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">8 €</span><button class="add" type="button" onclick="addCart('Varita mágica enredadera','8 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Varita%20m%C3%A1gica%20enredadera%20%288%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="varita de saúco blanca" data-price="8">
 <img src="assets/varita-de-sauco-blanca.jpg" alt="Varita de saúco blanca" loading="lazy" style="object-fit:contain;background:#f7f3ee">
 <span class="tag">Nuevo</span><span class="price-badge">8 €</span>
 <h3>Varita de saúco blanca</h3>
 <p>Varita de Saúco estilo Dumbledore impresa en 3D, en blanco. Las dos varitas por 15 €.</p>
-<div class="row"><span class="price">8 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Varita%20de%20sa%C3%BAco%20blanca%20%288%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">8 €</span><button class="add" type="button" onclick="addCart('Varita de saúco blanca','8 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Varita%20de%20sa%C3%BAco%20blanca%20%288%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="llavero con nombre de colores" data-price="2.50">
 <img src="assets/llavero-con-nombre-de-colores.jpg" alt="Llavero con nombre de colores" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">2,50 €</span>
 <h3>Llavero con nombre de colores</h3>
 <p>Con el nombre que quieras.</p>
-<div class="row"><span class="price">2,50 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20con%20nombre%20de%20colores%20%282%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">2,50 €</span><button class="add" type="button" onclick="addCart('Llavero con nombre de colores','2,50 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20con%20nombre%20de%20colores%20%282%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="llavero desdentado articulado" data-price="6">
 <img src="assets/llavero-desdentado-articulado.jpg" alt="Llavero Desdentado articulado" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">6 €</span>
 <h3>Llavero Desdentado articulado</h3>
 <p>Dragón articulado impreso en 3D.</p>
-<div class="row"><span class="price">6 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20Desdentado%20articulado%20%286%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">6 €</span><button class="add" type="button" onclick="addCart('Llavero Desdentado articulado','6 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20Desdentado%20articulado%20%286%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="set decorativo personalizado con nombre" data-price="">
 <img src="assets/set-decorativo-personalizado-con-nombre.jpg" alt="Set decorativo personalizado con nombre" loading="lazy">
 <span class="tag">Nuevo</span><span class="price-badge">Consultar precio</span>
 <h3>Set decorativo personalizado con nombre</h3>
 <p>Bandeja decorativa con jarrón, portavelas, arco y el nombre que quieras.</p>
-<div class="row"><span class="price">Consultar precio</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Set%20decorativo%20personalizado%20con%20nombre%20%28Consultar%20precio%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">Consultar precio</span><button class="add" type="button" onclick="addCart('Set decorativo personalizado con nombre','Consultar precio')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Set%20decorativo%20personalizado%20con%20nombre%20%28Consultar%20precio%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="nombre con corazón para la tarta" data-price="7">
 <img src="assets/nombre-con-corazon-para-la-tarta.jpg" alt="Nombre con corazón para la tarta" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">7 €</span>
 <h3>Nombre con corazón para la tarta</h3>
 <p>Topper personalizado con el nombre que quieras y corazón.</p>
-<div class="row"><span class="price">7 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Nombre%20con%20coraz%C3%B3n%20para%20la%20tarta%20%287%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">7 €</span><button class="add" type="button" onclick="addCart('Nombre con corazón para la tarta','7 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Nombre%20con%20coraz%C3%B3n%20para%20la%20tarta%20%287%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="llavero pala de pádel con nombre" data-price="">
 <img src="assets/llavero-pala-de-padel-con-nombre.jpg" alt="Llavero pala de pádel con nombre" loading="lazy">
 <span class="tag">Nuevo</span><span class="price-badge">Consultar precio</span>
 <h3>Llavero pala de pádel con nombre</h3>
 <p>Llavero pala de pádel personalizado en 3D, con tu nombre y pelota. Elige los colores.</p>
-<div class="row"><span class="price">Consultar precio</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20pala%20de%20p%C3%A1del%20con%20nombre%20%28Consultar%20precio%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">Consultar precio</span><button class="add" type="button" onclick="addCart('Llavero pala de pádel con nombre','Consultar precio')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20pala%20de%20p%C3%A1del%20con%20nombre%20%28Consultar%20precio%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="pulpito fidget en espiral" data-price="">
 <img src="assets/pulpito-fidget-en-espiral.jpg" alt="Pulpito fidget en espiral" loading="lazy">
 <span class="tag">Nuevo</span><span class="price-badge">Consultar precio</span>
 <h3>Pulpito fidget en espiral</h3>
 <p>Pulpito articulado en 3D que baja girando por la espiral. Elige tu color favorito.</p>
-<div class="row"><span class="price">Consultar precio</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Pulpito%20fidget%20en%20espiral%20%28Consultar%20precio%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">Consultar precio</span><button class="add" type="button" onclick="addCart('Pulpito fidget en espiral','Consultar precio')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Pulpito%20fidget%20en%20espiral%20%28Consultar%20precio%29" target="_blank" rel="noopener">Encargar</a></div>
 </article></div>
 </section>
 <section id="laser">
 <h2>✨ Láser</h2><p>Grabado y corte láser en madera y más materiales, personalizado con nombres y textos.</p>
-<div class="grid"><article class="card">
+<div class="grid"><article class="card" data-name="llavero con nombre de madera blanca" data-price="2.50">
 <img src="assets/llavero-con-nombre-de-madera-blanca.jpg" alt="Llavero con nombre de madera blanca" loading="lazy">
 <span class="tag">Láser</span><span class="price-badge">2,50 €</span>
 <h3>Llavero con nombre de madera blanca</h3>
 <p>Con el nombre que quieras.</p>
-<div class="row"><span class="price">2,50 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20con%20nombre%20de%20madera%20blanca%20%282%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">2,50 €</span><button class="add" type="button" onclick="addCart('Llavero con nombre de madera blanca','2,50 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20con%20nombre%20de%20madera%20blanca%20%282%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="nombre para la tarta" data-price="7">
 <img src="assets/nombre-para-la-tarta.jpg" alt="Nombre para la tarta" loading="lazy">
 <span class="tag">Láser</span><span class="price-badge">7 €</span>
 <h3>Nombre para la tarta</h3>
 <p>Topper personalizado con el nombre.</p>
-<div class="row"><span class="price">7 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Nombre%20para%20la%20tarta%20%287%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">7 €</span><button class="add" type="button" onclick="addCart('Nombre para la tarta','7 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Nombre%20para%20la%20tarta%20%287%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="gràcies de madera para profesora" data-price="7">
 <img src="assets/gracies-de-madera-para-profesora.jpg" alt="GRÀCIES de madera para profesora" loading="lazy">
 <span class="tag">Láser</span><span class="price-badge">7 €</span>
 <h3>GRÀCIES de madera para profesora</h3>
 <p>Regalo para profesora para que los niños firmen dentro. Unos 40 x 15 cm.</p>
-<div class="row"><span class="price">7 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20GR%C3%80CIES%20de%20madera%20para%20profesora%20%287%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">7 €</span><button class="add" type="button" onclick="addCart('GRÀCIES de madera para profesora','7 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20GR%C3%80CIES%20de%20madera%20para%20profesora%20%287%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+</article></div>
+</section>
+<section id="comuniones">
+<h2>🕊️ Comuniones</h2><p>Detalles y recuerdos personalizados para comuniones. ¿Tienes una idea? La hacemos por encargo.</p>
+<div class="grid"><article class="card" data-name="marco de fotos de corcho personalizable" data-price="15">
+<img src="assets/marco-de-fotos-de-corcho-personalizable.jpg" alt="Marco de fotos de corcho personalizable" loading="lazy">
+<span class="tag">Comunión</span><span class="price-badge">15 €</span>
+<h3>Marco de fotos de corcho personalizable</h3>
+<p>Con la foto y el texto que quieras, ideal de recuerdo de comunión.</p>
+<div class="row"><span class="price">15 €</span><button class="add" type="button" onclick="addCart('Marco de fotos de corcho personalizable','15 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Marco%20de%20fotos%20de%20corcho%20personalizable%20%2815%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+</article>
+<article class="card" data-name="llavero con nombre de colores" data-price="2.50">
+<img src="assets/llavero-con-nombre-de-colores.jpg" alt="Llavero con nombre de colores" loading="lazy">
+<span class="tag">Comunión</span><span class="price-badge">2,50 €</span>
+<h3>Llavero con nombre de colores</h3>
+<p>Con el nombre que quieras, ideal de detalle para invitados.</p>
+<div class="row"><span class="price">2,50 €</span><button class="add" type="button" onclick="addCart('Llavero con nombre de colores','2,50 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20con%20nombre%20de%20colores%20%282%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+</article>
+<article class="card" data-name="nombre con corazón para la tarta" data-price="7">
+<img src="assets/nombre-con-corazon-para-la-tarta.jpg" alt="Nombre con corazón para la tarta" loading="lazy">
+<span class="tag">Comunión</span><span class="price-badge">7 €</span>
+<h3>Nombre con corazón para la tarta</h3>
+<p>Topper personalizado con el nombre que quieras y corazón.</p>
+<div class="row"><span class="price">7 €</span><button class="add" type="button" onclick="addCart('Nombre con corazón para la tarta','7 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Nombre%20con%20coraz%C3%B3n%20para%20la%20tarta%20%287%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+</article>
+<article class="card" data-name="set decorativo personalizado con nombre" data-price="">
+<img src="assets/set-decorativo-personalizado-con-nombre.jpg" alt="Set decorativo personalizado con nombre" loading="lazy">
+<span class="tag">Comunión</span><span class="price-badge">Consultar precio</span>
+<h3>Set decorativo personalizado con nombre</h3>
+<p>Bandeja decorativa con jarrón, portavelas, arco y el nombre que quieras.</p>
+<div class="row"><span class="price">Consultar precio</span><button class="add" type="button" onclick="addCart('Set decorativo personalizado con nombre','Consultar precio')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Set%20decorativo%20personalizado%20con%20nombre%20%28Consultar%20precio%29" target="_blank" rel="noopener">Encargar</a></div>
 </article></div>
 </section>
 <section id="enamorados">
 <h2>💘 Enamorados</h2><p>Detalles personalizados para San Valentín y aniversarios.</p>
-<div class="grid"><article class="card">
+<div class="grid"><article class="card" data-name="marco corazón foto" data-price="9">
 <img src="assets/marco-corazon-foto.jpg" alt="Marco corazón foto" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">9 €</span>
 <h3>Marco corazón foto</h3>
 <p>Marco corazón para foto de pareja.</p>
-<div class="row"><span class="price">9 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Marco%20coraz%C3%B3n%20foto%20%289%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">9 €</span><button class="add" type="button" onclick="addCart('Marco corazón foto','9 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Marco%20coraz%C3%B3n%20foto%20%289%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="soporte móvil con nombre" data-price="8">
 <img src="assets/soporte-movil-con-nombre.jpg" alt="Soporte móvil con nombre" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">8 €</span>
 <h3>Soporte móvil con nombre</h3>
 <p>Soporte de móvil personalizado con nombre.</p>
-<div class="row"><span class="price">8 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Soporte%20m%C3%B3vil%20con%20nombre%20%288%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">8 €</span><button class="add" type="button" onclick="addCart('Soporte móvil con nombre','8 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Soporte%20m%C3%B3vil%20con%20nombre%20%288%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="llavero iniciales" data-price="3.50">
 <img src="assets/llavero-iniciales.jpg" alt="Llavero iniciales" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">3,50 €</span>
 <h3>Llavero iniciales</h3>
 <p>Llavero corazón con iniciales y fecha.</p>
-<div class="row"><span class="price">3,50 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20iniciales%20%283%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">3,50 €</span><button class="add" type="button" onclick="addCart('Llavero iniciales','3,50 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20iniciales%20%283%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="llavero corazón amor" data-price="3.50">
 <img src="assets/llavero-corazon-amor.jpg" alt="Llavero corazón AMOR" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">3,50 €</span>
 <h3>Llavero corazón AMOR</h3>
 <p>Llavero corazón impreso en 3D.</p>
-<div class="row"><span class="price">3,50 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20coraz%C3%B3n%20AMOR%20%283%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">3,50 €</span><button class="add" type="button" onclick="addCart('Llavero corazón AMOR','3,50 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20coraz%C3%B3n%20AMOR%20%283%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="corazón amor" data-price="7">
 <img src="assets/corazon-amor.jpg" alt="Corazón Amor" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">7 €</span>
 <h3>Corazón Amor</h3>
 <p>Corazón decorativo con Amor en relieve.</p>
-<div class="row"><span class="price">7 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Coraz%C3%B3n%20Amor%20%287%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">7 €</span><button class="add" type="button" onclick="addCart('Corazón Amor','7 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Coraz%C3%B3n%20Amor%20%287%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="llavero corazón love" data-price="3.50">
 <img src="assets/llavero-corazon-love.jpg" alt="Llavero corazón LOVE" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">3,50 €</span>
 <h3>Llavero corazón LOVE</h3>
 <p>Llavero corazón impreso en 3D.</p>
-<div class="row"><span class="price">3,50 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20coraz%C3%B3n%20LOVE%20%283%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">3,50 €</span><button class="add" type="button" onclick="addCart('Llavero corazón LOVE','3,50 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20coraz%C3%B3n%20LOVE%20%283%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="corazón love" data-price="7">
 <img src="assets/corazon-love.jpg" alt="Corazón Love" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">7 €</span>
 <h3>Corazón Love</h3>
 <p>Corazón decorativo con Love en relieve.</p>
-<div class="row"><span class="price">7 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Coraz%C3%B3n%20Love%20%287%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">7 €</span><button class="add" type="button" onclick="addCart('Corazón Love','7 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Coraz%C3%B3n%20Love%20%287%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="llaveros pareja am + or" data-price="6">
 <img src="assets/llaveros-pareja-am-or.jpg" alt="Llaveros pareja AM + OR" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">6 €</span>
 <h3>Llaveros pareja AM + OR</h3>
 <p>Pareja de llaveros corazón partido.</p>
-<div class="row"><span class="price">6 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llaveros%20pareja%20AM%20%2B%20OR%20%286%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">6 €</span><button class="add" type="button" onclick="addCart('Llaveros pareja AM + OR','6 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llaveros%20pareja%20AM%20%2B%20OR%20%286%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="llavero corazoncitos" data-price="3.50">
 <img src="assets/llavero-corazoncitos.jpg" alt="Llavero corazoncitos" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">3,50 €</span>
 <h3>Llavero corazoncitos</h3>
 <p>Llavero corazón rojo con corazoncitos en relieve.</p>
-<div class="row"><span class="price">3,50 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20corazoncitos%20%283%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">3,50 €</span><button class="add" type="button" onclick="addCart('Llavero corazoncitos','3,50 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20corazoncitos%20%283%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="llave y corazón" data-price="6">
 <img src="assets/llave-y-corazon.jpg" alt="Llave y corazón" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">6 €</span>
 <h3>Llave y corazón</h3>
 <p>Llaveros pareja llave y corazón.</p>
-<div class="row"><span class="price">6 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llave%20y%20coraz%C3%B3n%20%286%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">6 €</span><button class="add" type="button" onclick="addCart('Llave y corazón','6 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llave%20y%20coraz%C3%B3n%20%286%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="soporte anillo corazón" data-price="5">
 <img src="assets/soporte-anillo-corazon.jpg" alt="Soporte anillo corazón" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">5 €</span>
 <h3>Soporte anillo corazón</h3>
 <p>Soporte corazón para anillo.</p>
-<div class="row"><span class="price">5 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Soporte%20anillo%20coraz%C3%B3n%20%285%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">5 €</span><button class="add" type="button" onclick="addCart('Soporte anillo corazón','5 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Soporte%20anillo%20coraz%C3%B3n%20%285%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="marco de fotos de corcho personalizable" data-price="15">
 <img src="assets/marco-de-fotos-de-corcho-personalizable.jpg" alt="Marco de fotos de corcho personalizable" loading="lazy">
 <span class="tag">Nuevo</span><span class="price-badge">15 €</span>
 <h3>Marco de fotos de corcho personalizable</h3>
 <p>Con vuestra foto y texto personalizado, ideal para Enamorados y aniversarios.</p>
-<div class="row"><span class="price">15 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Marco%20de%20fotos%20de%20corcho%20personalizable%20%2815%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">15 €</span><button class="add" type="button" onclick="addCart('Marco de fotos de corcho personalizable','15 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Marco%20de%20fotos%20de%20corcho%20personalizable%20%2815%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article></div>
 </section>
 <section id="dia-del-padre">
 <h2>👨 Día del Padre</h2><p>Detalles personalizados para papá. Puedes elegir el color, pregúntanos.</p>
-<div class="grid"><article class="card">
+<div class="grid"><article class="card" data-name="bandeja vaciabolsillos papá" data-price="12">
 <img src="assets/bandeja-vaciabolsillos-papa.jpg" alt="Bandeja vaciabolsillos Papá" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">12 €</span>
 <h3>Bandeja vaciabolsillos Papá</h3>
 <p>Puedes elegir el color, pregúntanos.</p>
-<div class="row"><span class="price">12 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bandeja%20vaciabolsillos%20Pap%C3%A1%20%2812%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">12 €</span><button class="add" type="button" onclick="addCart('Bandeja vaciabolsillos Papá','12 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bandeja%20vaciabolsillos%20Pap%C3%A1%20%2812%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="soporte de móvil papá" data-price="9">
 <img src="assets/soporte-de-movil-papa.jpg" alt="Soporte de móvil Papá" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">9 €</span>
 <h3>Soporte de móvil Papá</h3>
 <p>Puedes elegir el color, pregúntanos.</p>
-<div class="row"><span class="price">9 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Soporte%20de%20m%C3%B3vil%20Pap%C3%A1%20%289%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">9 €</span><button class="add" type="button" onclick="addCart('Soporte de móvil Papá','9 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Soporte%20de%20m%C3%B3vil%20Pap%C3%A1%20%289%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="llavero puzle papá e hijo" data-price="7">
 <img src="assets/llavero-puzle-papa-e-hijo.jpg" alt="Llavero puzle Papá e Hijo" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">7 €</span>
 <h3>Llavero puzle Papá e Hijo</h3>
 <p>Puedes elegir el color, pregúntanos.</p>
-<div class="row"><span class="price">7 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20puzle%20Pap%C3%A1%20e%20Hijo%20%287%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">7 €</span><button class="add" type="button" onclick="addCart('Llavero puzle Papá e Hijo','7 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20puzle%20Pap%C3%A1%20e%20Hijo%20%287%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="marco de fotos de corcho personalizable" data-price="15">
 <img src="assets/marco-de-fotos-de-corcho-personalizable.jpg" alt="Marco de fotos de corcho personalizable" loading="lazy">
 <span class="tag">Nuevo</span><span class="price-badge">15 €</span>
 <h3>Marco de fotos de corcho personalizable</h3>
 <p>Con tu foto y texto personalizado, ideal para papá.</p>
-<div class="row"><span class="price">15 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Marco%20de%20fotos%20de%20corcho%20personalizable%20%2815%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">15 €</span><button class="add" type="button" onclick="addCart('Marco de fotos de corcho personalizable','15 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Marco%20de%20fotos%20de%20corcho%20personalizable%20%2815%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article></div>
 </section>
 <section id="navidad">
 <h2>🎄 Navidad</h2><p>Todo lo de Navidad, recogido aquí. Toca cada apartado para verlo.</p>
-<details class="sub"><summary>🎄 Bolas de Navidad con nombre</summary><div class="grid"><article class="card">
+<details class="sub"><summary>🎄 Bolas de Navidad con nombre</summary><div class="grid"><article class="card" data-name="bola vega con nombre" data-price="2.50">
 <img src="assets/bola-vega-con-nombre.jpg" alt="Bola vega con nombre" loading="lazy">
 <span class="tag">Láser</span><span class="price-badge">2,50 €</span>
 <h3>Bola vega con nombre</h3>
 <p>Personalizada con el nombre que quieras.</p>
-<div class="row"><span class="price">2,50 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bola%20vega%20con%20nombre%20%282%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">2,50 €</span><button class="add" type="button" onclick="addCart('Bola vega con nombre','2,50 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bola%20vega%20con%20nombre%20%282%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="bola lazo con nombre" data-price="2.50">
 <img src="assets/bola-lazo-con-nombre.jpg" alt="Bola lazo con nombre" loading="lazy">
 <span class="tag">Láser</span><span class="price-badge">2,50 €</span>
 <h3>Bola lazo con nombre</h3>
 <p>Personalizada con el nombre que quieras.</p>
-<div class="row"><span class="price">2,50 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bola%20lazo%20con%20nombre%20%282%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">2,50 €</span><button class="add" type="button" onclick="addCart('Bola lazo con nombre','2,50 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bola%20lazo%20con%20nombre%20%282%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="bola reno con nombre" data-price="2.50">
 <img src="assets/bola-reno-con-nombre.jpg" alt="Bola reno con nombre" loading="lazy">
 <span class="tag">Láser</span><span class="price-badge">2,50 €</span>
 <h3>Bola reno con nombre</h3>
 <p>Personalizada con el nombre que quieras.</p>
-<div class="row"><span class="price">2,50 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bola%20reno%20con%20nombre%20%282%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">2,50 €</span><button class="add" type="button" onclick="addCart('Bola reno con nombre','2,50 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bola%20reno%20con%20nombre%20%282%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="bola árbol con nombre" data-price="2.50">
 <img src="assets/bola-arbol-con-nombre.jpg" alt="Bola árbol con nombre" loading="lazy">
 <span class="tag">Láser</span><span class="price-badge">2,50 €</span>
 <h3>Bola árbol con nombre</h3>
 <p>Personalizada con el nombre que quieras.</p>
-<div class="row"><span class="price">2,50 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bola%20%C3%A1rbol%20con%20nombre%20%282%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">2,50 €</span><button class="add" type="button" onclick="addCart('Bola árbol con nombre','2,50 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bola%20%C3%A1rbol%20con%20nombre%20%282%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="bola papá noel con nombre" data-price="2.50">
 <img src="assets/bola-papa-noel-con-nombre.jpg" alt="Bola Papá Noel con nombre" loading="lazy">
 <span class="tag">Láser</span><span class="price-badge">2,50 €</span>
 <h3>Bola Papá Noel con nombre</h3>
 <p>Personalizada con el nombre que quieras.</p>
-<div class="row"><span class="price">2,50 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bola%20Pap%C3%A1%20Noel%20con%20nombre%20%282%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">2,50 €</span><button class="add" type="button" onclick="addCart('Bola Papá Noel con nombre','2,50 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bola%20Pap%C3%A1%20Noel%20con%20nombre%20%282%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="bola para dinero" data-price="3.50">
 <img src="assets/bola-para-dinero.jpg" alt="Bola para dinero" loading="lazy">
 <span class="tag">Láser</span><span class="price-badge">3,50 €</span>
 <h3>Bola para dinero</h3>
 <p>Para regalar dinero de una forma original.</p>
-<div class="row"><span class="price">3,50 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bola%20para%20dinero%20%283%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">3,50 €</span><button class="add" type="button" onclick="addCart('Bola para dinero','3,50 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bola%20para%20dinero%20%283%2C50%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="bola blanca con nombre" data-price="3">
 <img src="assets/bola-blanca-con-nombre.jpg" alt="Bola blanca con nombre" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">3 €</span>
 <h3>Bola blanca con nombre</h3>
 <p>Personalizada con el nombre que quieras.</p>
-<div class="row"><span class="price">3 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bola%20blanca%20con%20nombre%20%283%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">3 €</span><button class="add" type="button" onclick="addCart('Bola blanca con nombre','3 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bola%20blanca%20con%20nombre%20%283%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article></div></details>
-<details class="sub"><summary>⭐ Belenes y decoración de Navidad</summary><div class="grid"><article class="card">
+<details class="sub"><summary>⭐ Belenes y decoración de Navidad</summary><div class="grid"><article class="card" data-name="belén blanco" data-price="14">
 <img src="assets/belen-blanco.jpg" alt="Belén blanco" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">14 €</span>
 <h3>Belén blanco</h3>
 
-<div class="row"><span class="price">14 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bel%C3%A9n%20blanco%20%2814%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">14 €</span><button class="add" type="button" onclick="addCart('Belén blanco','14 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bel%C3%A9n%20blanco%20%2814%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="belén corazón" data-price="17">
 <img src="assets/belen-corazon.jpg" alt="Belén corazón" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">17 €</span>
 <h3>Belén corazón</h3>
 
-<div class="row"><span class="price">17 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bel%C3%A9n%20coraz%C3%B3n%20%2817%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">17 €</span><button class="add" type="button" onclick="addCart('Belén corazón','17 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bel%C3%A9n%20coraz%C3%B3n%20%2817%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="belén con árbol y vela" data-price="15">
 <img src="assets/belen-con-arbol-y-vela.jpg" alt="Belén con árbol y vela" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">15 €</span>
 <h3>Belén con árbol y vela</h3>
 
-<div class="row"><span class="price">15 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bel%C3%A9n%20con%20%C3%A1rbol%20y%20vela%20%2815%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">15 €</span><button class="add" type="button" onclick="addCart('Belén con árbol y vela','15 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bel%C3%A9n%20con%20%C3%A1rbol%20y%20vela%20%2815%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="árbol feliz navidad con bola con nombre" data-price="5">
 <img src="assets/arbol-feliz-navidad-con-bola-con-nombre.jpg" alt="Árbol Feliz Navidad con bola con nombre" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">5 €</span>
 <h3>Árbol Feliz Navidad con bola con nombre</h3>
 <p>Con el nombre que quieras en la bola.</p>
-<div class="row"><span class="price">5 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20%C3%81rbol%20Feliz%20Navidad%20con%20bola%20con%20nombre%20%285%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">5 €</span><button class="add" type="button" onclick="addCart('Árbol Feliz Navidad con bola con nombre','5 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20%C3%81rbol%20Feliz%20Navidad%20con%20bola%20con%20nombre%20%285%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="árbol nombres familia" data-price="9">
 <img src="assets/arbol-nombres-familia.jpg" alt="Árbol nombres familia" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">9 €</span>
 <h3>Árbol nombres familia</h3>
 <p>Con los nombres de la familia.</p>
-<div class="row"><span class="price">9 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20%C3%81rbol%20nombres%20familia%20%289%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">9 €</span><button class="add" type="button" onclick="addCart('Árbol nombres familia','9 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20%C3%81rbol%20nombres%20familia%20%289%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="portavelas reno marrón" data-price="7">
 <img src="assets/portavelas-reno-marron.jpg" alt="Portavelas reno marrón" loading="lazy">
 <span class="tag">Navidad</span><span class="price-badge">7 €</span>
 <h3>Portavelas reno marrón</h3>
 <p>Con reno, árbol y estrella colgante.</p>
-<div class="row"><span class="price">7 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Portavelas%20reno%20marr%C3%B3n%20%287%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">7 €</span><button class="add" type="button" onclick="addCart('Portavelas reno marrón','7 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Portavelas%20reno%20marr%C3%B3n%20%287%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="portavelas reno blanco" data-price="7">
 <img src="assets/portavelas-reno-blanco.jpg" alt="Portavelas reno blanco" loading="lazy">
 <span class="tag">Navidad</span><span class="price-badge">7 €</span>
 <h3>Portavelas reno blanco</h3>
 <p>Con reno, árbol y estrella colgante.</p>
-<div class="row"><span class="price">7 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Portavelas%20reno%20blanco%20%287%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">7 €</span><button class="add" type="button" onclick="addCart('Portavelas reno blanco','7 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Portavelas%20reno%20blanco%20%287%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="figura decorativa del grinch con árbol" data-price="19.95">
 <img src="assets/figura-decorativa-del-grinch-con-arbol.jpg" alt="Figura decorativa del Grinch con árbol" loading="lazy">
 <span class="tag">Nuevo</span><span class="price-badge">19,95 €</span>
 <h3>Figura decorativa del Grinch con árbol</h3>
 
-<div class="row"><span class="price">19,95 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Figura%20decorativa%20del%20Grinch%20con%20%C3%A1rbol%20%2819%2C95%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">19,95 €</span><button class="add" type="button" onclick="addCart('Figura decorativa del Grinch con árbol','19,95 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Figura%20decorativa%20del%20Grinch%20con%20%C3%A1rbol%20%2819%2C95%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article></div></details>
-<details class="sub"><summary>🎁 Otros de Navidad</summary><div class="grid"><article class="card">
+<details class="sub"><summary>🎁 Otros de Navidad</summary><div class="grid"><article class="card" data-name="llavero árbol nombres familia" data-price="9">
 <img src="assets/llavero-arbol-nombres-familia.jpg" alt="Llavero árbol nombres familia" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">9 €</span>
 <h3>Llavero árbol nombres familia</h3>
 <p>Con los nombres de la familia.</p>
-<div class="row"><span class="price">9 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20%C3%A1rbol%20nombres%20familia%20%289%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">9 €</span><button class="add" type="button" onclick="addCart('Llavero árbol nombres familia','9 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20%C3%A1rbol%20nombres%20familia%20%289%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="huella mascota navidad con nombre" data-price="5">
 <img src="assets/huella-mascota-navidad-con-nombre.jpg" alt="Huella mascota Navidad con nombre" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">5 €</span>
 <h3>Huella mascota Navidad con nombre</h3>
 <p>Con el nombre de tu mascota.</p>
-<div class="row"><span class="price">5 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Huella%20mascota%20Navidad%20con%20nombre%20%285%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">5 €</span><button class="add" type="button" onclick="addCart('Huella mascota Navidad con nombre','5 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Huella%20mascota%20Navidad%20con%20nombre%20%285%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="marco de fotos de corcho personalizable" data-price="15">
 <img src="assets/marco-de-fotos-de-corcho-personalizable.jpg" alt="Marco de fotos de corcho personalizable" loading="lazy">
 <span class="tag">Nuevo</span><span class="price-badge">15 €</span>
 <h3>Marco de fotos de corcho personalizable</h3>
 <p>Con tu foto y texto personalizado, ideal para papá.</p>
-<div class="row"><span class="price">15 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Marco%20de%20fotos%20de%20corcho%20personalizable%20%2815%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">15 €</span><button class="add" type="button" onclick="addCart('Marco de fotos de corcho personalizable','15 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Marco%20de%20fotos%20de%20corcho%20personalizable%20%2815%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
-<article class="card">
+<article class="card" data-name="hueso mascota navidad con nombre" data-price="4">
 <img src="assets/hueso-mascota-navidad-con-nombre.jpg" alt="Hueso mascota Navidad con nombre" loading="lazy">
 <span class="tag">3D</span><span class="price-badge">4 €</span>
 <h3>Hueso mascota Navidad con nombre</h3>
 <p>Adorno hueso con el nombre de tu mascota.</p>
-<div class="row"><span class="price">4 €</span><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Hueso%20mascota%20Navidad%20con%20nombre%20%284%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
+<div class="row"><span class="price">4 €</span><button class="add" type="button" onclick="addCart('Hueso mascota Navidad con nombre','4 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Hueso%20mascota%20Navidad%20con%20nombre%20%284%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article></div></details>
 </section>
+<section id="opiniones">
+<h2>⭐ Opiniones</h2><p>Lo que dicen nuestros clientes.</p>
+<div class="review"><p style="font-size:1.6rem;margin:.2rem">⭐⭐⭐⭐⭐</p>
+<p><strong>¿Ya nos has encargado algo?</strong><br>Cuéntanos qué te pareció y lo pondremos aquí con tu permiso.</p>
+<p><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%20un%20producto%20personalizado" target="_blank" rel="noopener">Dejar mi opinión</a></p></div>
+</section>
+<section class="faq">
+<h2>❓ Preguntas frecuentes</h2>
+<details><summary>¿Cuánto tarda mi encargo?</summary><p>Cada pieza se hace a mano al encargarla. Escríbenos por WhatsApp y te decimos el plazo según lo que quieras; en fechas señaladas como Reyes o comuniones, encarga con unos días de antelación.</p></details>
+<details><summary>¿Dónde lo recojo?</summary><p>Estamos en L'Alcúdia de Crespins (Valencia). Pregúntanos por WhatsApp la recogida o el envío a tu zona.</p></details>
+<details><summary>¿Puedo pedir algo que no está en el catálogo?</summary><p>¡Claro! Mándanos tu idea o una foto por WhatsApp y te decimos si podemos hacerlo y cuánto costaría.</p></details>
+<details><summary>¿Cómo pago?</summary><p>Te lo confirmamos al hacer el encargo por WhatsApp, antes de empezar tu pieza.</p></details>
+</section>
 </main>
+<button id="cartBtn" type="button" onclick="toggleCart()">🛒 Mi pedido (<span id="cartN">0</span>)</button>
+<div id="cartBox"><h3>🛒 Tu pedido</h3><ul id="cartList"></ul><p><strong id="cartTotal"></strong></p>
+<a class="send" id="cartSend" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+<p style="text-align:center"><a href="#" onclick="clearCart();return false;">Vaciar</a> · <a href="#" onclick="toggleCart();return false;">Seguir mirando</a></p></div>
+<script>
+var priceFilter='all';
+function setPrice(btn,v){priceFilter=v;document.querySelectorAll('.filters button').forEach(function(b){b.classList.remove('on');});btn.classList.add('on');filterCards();}
+function filterCards(){var q=document.getElementById('q').value.toLowerCase().trim();
+document.querySelectorAll('.card').forEach(function(c){var okName=!q||c.dataset.name.indexOf(q)>-1;
+var p=parseFloat(c.dataset.price);var okPrice=true;
+if(priceFilter!=='all'){if(isNaN(p))okPrice=false;else{var a=priceFilter.split('-');okPrice=p>=parseFloat(a[0])&&p<=parseFloat(a[1]);}}
+c.style.display=(okName&&okPrice)?'':'none';});
+document.querySelectorAll('section').forEach(function(s){var cards=s.querySelectorAll('.card');if(!cards.length)return;
+var any=false;cards.forEach(function(c){if(c.style.display!=='none')any=true;});s.style.display=any?'':'none';});}
+var cart=[];
+function addCart(name,price){cart.push({name:name,price:price});renderCart();
+var b=document.getElementById('cartBtn');b.style.transform='scale(1.15)';setTimeout(function(){b.style.transform='';},180);}
+function clearCart(){cart=[];renderCart();document.getElementById('cartBox').style.display='none';}
+function toggleCart(){var x=document.getElementById('cartBox');x.style.display=(x.style.display==='block')?'none':'block';}
+function renderCart(){document.getElementById('cartN').textContent=cart.length;
+document.getElementById('cartBtn').style.display=cart.length?'block':'none';
+var ul=document.getElementById('cartList');ul.innerHTML='';var total=0,consultar=false;
+cart.forEach(function(it){var li=document.createElement('li');li.textContent=it.name+' — '+it.price;ul.appendChild(li);
+var n=parseFloat(it.price.replace(' €','').replace(',','.'));if(isNaN(n))consultar=true;else total+=n;});
+document.getElementById('cartTotal').textContent=cart.length?('Total: '+total.toFixed(2).replace('.',',')+' €'+(consultar?' + productos a consultar':'')):'';
+var txt='Hola, quiero encargar:\n'+cart.map(function(it){return '• '+it.name+' ('+it.price+')';}).join('\n')+'\nTotal: '+total.toFixed(2).replace('.',',')+' €'+(consultar?' + productos a consultar':'');
+document.getElementById('cartSend').href='https://wa.me/34671534265?text='+encodeURIComponent(txt);}
+</script>
 <footer>
 <p><strong>Rincón 3D &amp; Láser</strong> · Encargos por <a href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%20un%20producto%20personalizado" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.instagram.com/rincon3dylaser/" target="_blank" rel="noopener">Instagram @rincon3dylaser</a> · <a href="https://www.tiktok.com/@rincon3dylaser" target="_blank" rel="noopener">TikTok</a></p>
 </footer>
