@@ -49,7 +49,7 @@ details.sub .grid{margin-top:1rem}
 .card h3{margin:.25rem 0 0;font-size:1.08rem;line-height:1.22}.card p{margin:0;color:#7a6558;font-size:.93rem;line-height:1.35}
 .tag{position:absolute;top:1.05rem;left:1.05rem;background:#ffcf3f;color:#5b3a00;font-size:.78rem;font-weight:900;padding:.28rem .65rem;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.18)}
 .row{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:.55rem;gap:.5rem}
-.price{font-size:1.35rem;font-weight:900;color:#241b4d}
+.price{font-size:1.35rem;font-weight:900;color:#241b4d;white-space:nowrap}.vidwrap{position:relative}.vidbtn{position:absolute;left:.7rem;bottom:.7rem;background:#241b4d;color:#fff;border:2px solid #fff;border-radius:999px;padding:.55rem 1rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}.vidwrap video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:#000;display:block}
 .price-badge{position:absolute;top:1.05rem;right:1.05rem;background:#ffffff;color:#241b4d;font-weight:900;font-size:1.02rem;padding:.38rem .7rem;border-radius:12px;border:2px solid #5b2a9d;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .buy{background:#241b4d;color:#fff;font-weight:800;text-decoration:none;padding:.62rem 1.05rem;border-radius:999px;box-shadow:0 5px 14px rgba(36,27,77,.35)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:1.2rem 0 .4rem}
@@ -168,7 +168,7 @@ i.addEventListener('click',bye);setTimeout(bye,2600);})();
 <div class="row"><span class="price">6 €</span><button class="add" type="button" onclick="addCart('Llavero Desdentado articulado','6 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20Desdentado%20articulado%20%286%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
 <article class="card" data-name="pulpito fidget en espiral" data-price="5">
-<video src="assets/pulpito-video.mp4" poster="assets/pulpito-poster.jpg" controls muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:#000"></video>
+<div class="vidwrap"><img src="assets/pulpito-fidget-en-espiral.jpg" alt="Pulpito fidget en espiral" loading="lazy"><button class="vidbtn" type="button" onclick="playVid(this,'assets/pulpito-video.mp4')">▶ Ver vídeo</button></div>
 <span class="tag">Reyes</span><span class="price-badge">5 €</span>
 <h3>Pulpito fidget en espiral</h3>
 <p>Pulpito articulado en 3D que baja girando por la espiral. Mira el vídeo y elige tu color favorito.</p>
@@ -210,7 +210,7 @@ i.addEventListener('click',bye);setTimeout(bye,2600);})();
 <div class="row"><span class="price">10 €</span><button class="add" type="button" onclick="addCart('Bandeja Reyes Magos con dibujos','10 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Bandeja%20Reyes%20Magos%20con%20dibujos%20%2810%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
 <article class="card" data-name="litofanía cuadro personalizado" data-price="25">
-<video src="assets/litofania-proceso.mp4" poster="assets/litofania-poster.jpg" controls muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:#000"></video>
+<div class="vidwrap"><img src="assets/litofania-cuadro-personalizado.jpg" alt="Litofanía cuadro personalizado" loading="lazy"><button class="vidbtn" type="button" onclick="playVid(this,'assets/litofania-proceso.mp4')">▶ Ver vídeo</button></div>
 <span class="tag">Reyes</span><span class="price-badge">25 €</span>
 <h3>Litofanía cuadro personalizado</h3>
 <p>Tu foto se ilumina en 3D. Mira el vídeo: así se ve encendida.</p>
@@ -356,7 +356,7 @@ i.addEventListener('click',bye);setTimeout(bye,2600);})();
 <div class="row"><span class="price">4 €</span><button class="add" type="button" onclick="addCart('Llavero pala de pádel con nombre','4 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Llavero%20pala%20de%20p%C3%A1del%20con%20nombre%20%284%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
 <article class="card" data-name="pulpito fidget en espiral" data-price="5">
-<video src="assets/pulpito-video.mp4" poster="assets/pulpito-poster.jpg" controls muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:#000"></video>
+<div class="vidwrap"><img src="assets/pulpito-fidget-en-espiral.jpg" alt="Pulpito fidget en espiral" loading="lazy"><button class="vidbtn" type="button" onclick="playVid(this,'assets/pulpito-video.mp4')">▶ Ver vídeo</button></div>
 <span class="tag">Nuevo</span><span class="price-badge">5 €</span>
 <h3>Pulpito fidget en espiral</h3>
 <p>Pulpito articulado en 3D que baja girando por la espiral. Mira el vídeo y elige tu color favorito.</p>
@@ -370,7 +370,7 @@ i.addEventListener('click',bye);setTimeout(bye,2600);})();
 <div class="row"><span class="price">15 €</span><button class="add" type="button" onclick="addCart('Pack 2 varitas mágicas','15 €')">➕ Añadir</button><a class="buy" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%3A%20Pack%202%20varitas%20m%C3%A1gicas%20%2815%20%E2%82%AC%29" target="_blank" rel="noopener">Encargar</a></div>
 </article>
 <article class="card" data-name="litofanía cuadro personalizado" data-price="25">
-<video src="assets/litofania-proceso.mp4" poster="assets/litofania-poster.jpg" controls muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:#000"></video>
+<div class="vidwrap"><img src="assets/litofania-cuadro-personalizado.jpg" alt="Litofanía cuadro personalizado" loading="lazy"><button class="vidbtn" type="button" onclick="playVid(this,'assets/litofania-proceso.mp4')">▶ Ver vídeo</button></div>
 <span class="tag">Nuevo</span><span class="price-badge">25 €</span>
 <h3>Litofanía cuadro personalizado</h3>
 <p>Tu foto se ilumina en 3D. Mira el vídeo: así se ve encendida.</p>
@@ -647,5 +647,6 @@ document.getElementById('cartSend').href='https://wa.me/34671534265?text='+encod
 <a class="tt-float" href="https://www.tiktok.com/@rincon3dylaser" target="_blank" rel="noopener" aria-label="TikTok">♪</a>
 <a class="ig-float" href="https://www.instagram.com/rincon3dylaser/" target="_blank" rel="noopener" aria-label="Instagram">📸</a>
 <a class="wa-float" href="https://wa.me/34671534265?text=Hola%2C%20quiero%20encargar%20un%20producto%20personalizado" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<script>function playVid(btn,src){var w=btn.parentElement;w.innerHTML='<video src="'+src+'" controls autoplay muted loop playsinline></video>';}</script>
 </body>
 </html>
